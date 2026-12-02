@@ -25,7 +25,7 @@ public class ParcelBoxTest {
         StandardParcel first = new StandardParcel("Первая", 6, "Москва", 1);
         StandardParcel second = new StandardParcel("Вторая", 5, "Москва", 1);
         box.addParcel(first);
-        box.addParcel(second);   // 6 + 5 = 11 > 10 → должна не добавиться
+        box.addParcel(second);   // 6 + 5 = 11 > 10 => должна не добавиться
         assertEquals(1, box.getAllParcels().size(),
                 "Вторая посылка не должна добавиться: суммарный вес превышает лимит");
         assertEquals("Первая", box.getAllParcels().get(0).getDescription(),
