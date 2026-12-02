@@ -21,6 +21,6 @@ public class ParcelBox<T extends Parcel> {
     }
 
     public List<T> getAllParcels() {
-        return parcels;
+        return List.copyOf(parcels);
     }
 }
