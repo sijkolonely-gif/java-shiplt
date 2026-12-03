@@ -55,26 +55,30 @@ public class DeliveryApp {
         int sendDay = Integer.parseInt(scanner.nextLine());
 
         switch (type) {
-            case 1:
-                StandardParcel standard = new StandardParcel(description, weight, address, sendDay);
-                allParcels.add(standard);
-                standardBox.addParcel(standard);   // ← сразу в коробку
+            case 1: {
+                StandardParcel p = new StandardParcel(description, weight, address, sendDay);
+                if (standardBox.addParcel(p)) {   // ← сначала в коробку
+                    allParcels.add(p);            // ← только если добавлена
+                }
                 break;
-            case 2:
-                FragileParcel fragile = new FragileParcel(description, weight, address, sendDay);
-                allParcels.add(fragile);
-                fragileBox.addParcel(fragile);    // ← сразу в коробку
-                trackables.add(fragile);
+            }
+            case 2: {
+                FragileParcel p = new FragileParcel(description, weight, address, sendDay);
+                if (fragileBox.addParcel(p)) {    // ← сначала в коробку
+                    allParcels.add(p);
+                    trackables.add(p);            // ← трекинг только если в коробке
+                }
                 break;
-
-            case 3:
+            }
+            case 3: {
                 System.out.println("Срок хранения (дней):");
                 int timeToLive = Integer.parseInt(scanner.nextLine());
-                PerishableParcel perishable = new PerishableParcel(description, weight, address, sendDay, timeToLive);
-                allParcels.add(perishable);
-                perishableBox.addParcel(perishable); // ← сразу в коробку
+                PerishableParcel p = new PerishableParcel(description, weight, address, sendDay, timeToLive);
+                if (perishableBox.addParcel(p)) { // ← сначала в коробку
+                    allParcels.add(p);
+                }
                 break;
-
+            }
             default:
                 System.out.println("Неверный тип посылки.");
         }

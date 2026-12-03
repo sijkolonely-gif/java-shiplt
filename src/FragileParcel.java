@@ -17,10 +17,6 @@ public class FragileParcel extends Parcel implements Trackable {
     }
 
     @Override
-    public int calculateDeliveryCost() {
-        return super.calculateDeliveryCost();
-    }
-    @Override
     public void reportStatus(String newLocation) {
         System.out.println("Хрупкая посылка <<" + description + ">> изменила местоположение на " + newLocation);
     }

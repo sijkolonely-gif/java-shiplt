@@ -10,14 +10,15 @@ public class ParcelBox<T extends Parcel> {
         this.maxWeight = maxWeight;
     }
 
-    public void addParcel(T parcel) {
+    public boolean addParcel(T parcel) {
         if (currentWeight + parcel.getWeight() > maxWeight) {
             System.out.println("Предупреждение: превышен максимальный вес коробки! Посылка <<"
                     + parcel.getDescription() + ">> не добавлена.");
-            return;
+            return false;   // ← сообщаем: НЕ добавлена
         }
         parcels.add(parcel);
         currentWeight += parcel.getWeight();
+        return true;        // ← сообщаем: добавлена
     }
 
     public List<T> getAllParcels() {
